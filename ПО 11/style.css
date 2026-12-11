@@ -1,0 +1,195 @@
+/* Этап 1. Основные стили, контейнер, шапка и меню */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #e8edf5;
+    color: #263445;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.site-header {
+    background-color: #263445;
+    color: white;
+    padding: 18px 0;
+    border-radius: 10px 10px 0 0;
+}
+
+.header-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 20px;
+    font-weight: bold;
+    color: white;
+    text-decoration: none;
+}
+
+.nav {
+    display: flex;
+    gap: 20px;
+}
+
+.nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.nav a:hover {
+    color: #16c6bd;
+}
+
+
+/* Этап 2. Приветственный блок и сетка курсов */
+
+main.container {
+    background-color: #f3f6fb;
+    padding: 25px;
+}
+
+.hero {
+    background: linear-gradient(120deg, #0875f5, #0054d8);
+    color: white;
+    padding: 22px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: 26px;
+    margin-bottom: 8px;
+}
+
+.hero p {
+    font-size: 14px;
+}
+
+h2 {
+    margin-bottom: 15px;
+}
+
+.courses {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+
+/* Этап 3. Карточки, кнопки и подвал */
+
+.course-card {
+    background-color: white;
+    padding: 15px;
+    border-radius: 12px;
+    border: 1px solid #dce3ed;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s, box-shadow 0.3s;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.course-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.12);
+}
+
+.course-card h3 {
+    font-size: 18px;
+    margin-bottom: 8px;
+}
+
+.course-card p {
+    font-size: 13px;
+    color: #718096;
+    margin-bottom: 15px;
+}
+
+.button {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    color: white;
+    font-weight: bold;
+    font-size: 14px;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.button:hover {
+    opacity: 0.85;
+}
+
+.course-card:nth-child(1) .button {
+    background-color: #0ca99c;
+}
+
+.course-card:nth-child(2) .button {
+    background-color: #0866ed;
+}
+
+.course-card:nth-child(3) .button {
+    background-color: #7040e8;
+}
+
+.site-footer {
+    text-align: center;
+    padding: 15px 0;
+    color: #718096;
+    font-size: 12px;
+}
+
+
+/* Этап 4. Адаптивность: 900px и 600px */
+
+@media (max-width: 900px) {
+    .courses {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .header-inner {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+}
+
+@media (max-width: 600px) {
+    .courses {
+        grid-template-columns: 1fr;
+    }
+
+    .header-inner {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .nav {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .hero h1 {
+        font-size: 21px;
+    }
+
+    main.container {
+        padding: 15px;
+    }
+}
